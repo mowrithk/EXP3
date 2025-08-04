@@ -1,0 +1,249 @@
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #fff8f8;
+            box-sizing: border-box; /* Apply box-sizing globally */
+        }
+
+        /* Header Section */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: #000000;
+            border-bottom: 1px solid #f7f4f4;
+            box-shadow: 0 2px 5px rgb(10, 0, 0);
+        }
+
+        .header-left h1 {
+            margin: 0;
+            font-size: 2em;
+            color: #ff0404; /* Example accent color */
+        }
+
+        .header-right input[type="search"] {
+            padding: 8px 12px;
+            border: 1px solid #000000;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+
+        /* Main Section */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Banner Section */
+        .banner img {
+            width: 100%;
+            height: auto;
+            display: block; /* Remove extra space below image */
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            text-align: center;
+            padding: 40px 0;
+            background-color: #180606; /* Light background for welcome */
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .welcome-section h2 {
+            font-size: 2.5em;
+            color: #ff0808;
+            margin-bottom: 15px;
+        }
+
+        .welcome-section p {
+            font-size: 1.1em;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Image Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Responsive grid */
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border: 1px solid #ff0000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px; /* Fixed height for thumbnails */
+            object-fit: cover; /* Ensures images cover the area without distortion */
+            display: block;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            opacity: 1;
+        }
+
+        .caption {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0, 0, 0, 0.7);
+            color: rgba(255, 9, 9, 0.979);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 1.1em;
+            white-space: nowrap; /* Prevent caption from wrapping */
+        }
+
+        .top-caption {
+            top: 10px;
+        }
+
+        .center-caption {
+            top: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .bottom-caption {
+            bottom: 10px;
+        }
+
+        /* Content Sections */
+        .content-section {
+            margin-bottom: 50px;
+        }
+
+        .content-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 50px;
+            gap: 30px;
+        }
+
+        .content-item.reverse {
+            flex-direction: row-reverse; /* Alternate image/text alignment */
+        }
+
+        .content-image {
+            flex: 1;
+            min-width: 300px; /* Ensure image has enough space */
+        }
+
+        .content-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .content-text {
+            flex: 2;
+        }
+
+        .content-text h3 {
+            font-size: 2em;
+            color: #000307;
+            margin-bottom: 15px;
+        }
+
+        .content-text p {
+            font-size: 1.1em;
+        }
+
+        /* Footer Section */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #080000;
+            color: rgb(255, 9, 9);
+            font-size: 0.9em;
+            border-top: 1px solid #000000;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-right {
+                margin-top: 10px;
+            }
+
+            .header-left h1 {
+                font-size: 1.8em;
+            }
+
+            .welcome-section h2 {
+                font-size: 2em;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .content-item {
+                flex-direction: column; /* Stack image and text vertically */
+                text-align: center;
+            }
+
+            .content-item.reverse {
+                flex-direction: column; /* Ensure consistent stacking */
+            }
+
+            .content-image {
+                min-width: unset;
+                margin-bottom: 20px;
+            }
+
+            .content-text {
+                text-align: left; /* Keep text aligned left within its stacked box */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-right input[type="search"] {
+                width: 100%;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr; /* Single column on very small screens */
+            }
+
+            .welcome-section p {
+                font-size: 1em;
+            }
+
+            .content-text h3 {
+                font-size: 1.8em;
+            }
+         
+        }
+        .content-text{
+            color: black;
+        }
